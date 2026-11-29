@@ -8,8 +8,17 @@ module.exports.responseSendCodeClass = (req, res) => {
 class InnerClass {
 
     classFunction(code, res) {
-        res.send(code);
-        return code
+        // Encode potentially unsafe user input before sending it in an HTML response
+        const safeCode = String(code)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        res.send(safeCode);
+        return safeCode;
+
     }
 
 }
