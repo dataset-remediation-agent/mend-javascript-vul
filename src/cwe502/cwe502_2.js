@@ -9,6 +9,6 @@ export const untrustedDataBranching = (req, res) => {
     data = req.query.data;
   }
 
-  const deserializedData = yaml.load(data, { schema: yaml.DEFAULT_SCHEMA });
+  const deserializedData = yaml.load(data, { schema: yaml.JSON_SCHEMA });
   res.json({ data: deserializedData });
 };
