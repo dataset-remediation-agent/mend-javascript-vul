@@ -1,3 +1,4 @@
+var escapeHtml = require('escape-html');
 module.exports.responseSendCodeClassState = (req, res) => {
     var code = req.query.code;
     var cl = new InnerClass(code)
@@ -12,7 +13,7 @@ class InnerClass {
     }
 
     classFunction(res) {
-        res.send(this.code);
+        res.send(escapeHtml(this.code));
         return this.code
     }
 
