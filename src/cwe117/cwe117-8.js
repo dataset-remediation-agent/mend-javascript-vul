@@ -8,7 +8,7 @@ module.exports.consoleLogClass = (req, res) => {
 class InnerClass {
 
     classFunction(text) {
-        console.log(text);
+        console.log(String(text ?? '').replace(/[^a-zA-Z0-9 _-]/g, ''));
     }
 
 }
