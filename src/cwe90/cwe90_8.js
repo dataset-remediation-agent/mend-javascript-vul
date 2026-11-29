@@ -1,9 +1,15 @@
 const ldap = require("ldapjs");
+const ldapEscape = require("ldap-escape");
 
 class LdapProcessor {
   search(client, cd, username) {
+    const allowedCDs = ["ou=users,dc=example,dc=com", "ou=admins,dc=example,dc=com"];
+    if (!allowedCDs.includes(cd)) {
+      throw new Error("Invalid search base.");
+    }
+
     client.search(cd, {
-      filter: `(uid=${username})`,
+      filter: ldapEscape.filter`(uid=${String(username ?? "")})`,
       scope: "sub",
     });
   }
@@ -15,5 +21,9 @@ export const ldapInjectionClass = (req, res) => {
   const username = req.query.username;
   const processor = new LdapProcessor();
 
-  processor.search(client, cd, username);
+  try {
+    processor.search(client, cd, username);
+  } catch (err) {
+    return res.status(400).send("Invalid search base.");
+  }
 };
