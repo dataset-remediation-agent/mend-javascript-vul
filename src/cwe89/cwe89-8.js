@@ -12,8 +12,9 @@ class InnerClass {
     async classFunction(city) {
         const client = new Client({});
         await client.connect();
-        const query = "SELECT * FROM Customers WHERE City = '" + city +"'";
-        await client.query(query);
+        const query = 'SELECT * FROM Customers WHERE City = $1';
+        const params = [city];
+        await client.query(query, params);
         return query;
     }
 
