@@ -12,7 +12,7 @@ class InnerClass {
     }
 
     classFunction() {
-        console.log(this.text);
+        console.log(String(this.text ?? '').replace(/[^a-zA-Z0-9 _-]/g, ''));
     }
 
 }
