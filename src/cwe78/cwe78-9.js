@@ -1,4 +1,4 @@
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 
 class CommandExecutorState {
   constructor(action) {
@@ -6,7 +6,12 @@ class CommandExecutorState {
   }
 
   execute() {
-    exec(this.action);
+    // The commands this feature offers; anything else is refused
+    const allowedCommands = ["ls", "pwd", "whoami"];
+    if (!allowedCommands.includes(this.action)) {
+      throw new Error("Invalid action");
+    }
+    execFile(this.action);
   }
 }
 
