@@ -4,7 +4,7 @@ class DataProcessorStaticState {
   static data = "";
 
   static process() {
-    return yaml.load(this.data, { schema: yaml.DEFAULT_SCHEMA });
+    return yaml.load(this.data, { schema: yaml.JSON_SCHEMA });
   }
 }
 
