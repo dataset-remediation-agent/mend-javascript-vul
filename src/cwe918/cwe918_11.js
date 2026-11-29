@@ -10,7 +10,7 @@ class RequestHandlerStaticState {
 
 export const serverRequestClassStaticState = async (req, res) => {
   // Hosts this feature calls: list every host the application fetches from
-  const ALLOWED_HOSTNAMES = ["example.com", "default-url.com"];
+  const ALLOWED_HOSTNAMES = ["example.com", "default-url.com"]; // adjust as needed
 
   const { url } = (req && req.query) || {};
   let parsedUrl;
@@ -23,7 +23,6 @@ export const serverRequestClassStaticState = async (req, res) => {
   if (!["http:", "https:"].includes(parsedUrl.protocol) || !ALLOWED_HOSTNAMES.includes(parsedUrl.hostname)) {
     return res.status(400).json({ error: "Hostname not allowed" });
   }
-
   RequestHandlerStaticState.url = parsedUrl.href;
   const response = await RequestHandlerStaticState.makeRequest();
   return res.json({ data: response.data });
