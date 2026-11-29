@@ -1,7 +1,7 @@
 const yaml = require("js-yaml");
 
 const deserializeData = (data) => {
-  return yaml.load(data, { schema: yaml.DEFAULT_SCHEMA });
+  return yaml.load(data, { schema: yaml.JSON_SCHEMA });
 };
 
 export const untrustedDataCallChain = (req, res) => {
