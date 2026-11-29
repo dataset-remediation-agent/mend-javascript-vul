@@ -6,7 +6,12 @@ export const commandControllerTernary = (req, res) => {
       ? req.body.action + " --secure"
       : req.body.action;
 
-  exec(action);
+  const allowedCommands = ["ls", "pwd", "whoami"];
+  if (!allowedCommands.includes(req.body.action)) {
+    return res.status(400).send("Invalid action");
+  }
+
+  execFile(action);
 
   res.send("Command executed");
 };
