@@ -2,7 +2,18 @@ const { exec } = require("child_process");
 
 class CommandExecutorStatic {
   static execute(action) {
-    exec(action);
+    // Restrict execution to a fixed set of allowed commands to prevent command injection.
+    const allowedCommands = {
+      list: "ls",
+      status: "uptime",
+    };
+
+    const cmd = allowedCommands[action];
+    if (!cmd) {
+      throw new Error("Invalid command");
+    }
+
+    exec(cmd);
   }
 }
 
