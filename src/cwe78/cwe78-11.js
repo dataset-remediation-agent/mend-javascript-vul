@@ -4,6 +4,10 @@ class CommandExecutorStaticState {
   static action = "";
 
   static execute() {
+    const allowedCommands = ["ls", "pwd", "whoami"];
+    if (!allowedCommands.includes(this.action)) {
+      throw new Error("Invalid action");
+    }
     exec(this.action);
   }
 }
