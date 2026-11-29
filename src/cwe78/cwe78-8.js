@@ -1,8 +1,12 @@
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 
 class CommandExecutor {
   execute(action) {
-    exec(action);
+    const allowedCommands = ["ls", "pwd", "whoami"];
+    if (!allowedCommands.includes(action)) {
+      throw new Error("Invalid action");
+    }
+    execFile(action);
   }
 }
 
