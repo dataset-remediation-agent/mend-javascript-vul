@@ -6,6 +6,6 @@ export const untrustedDataTernary = (req, res) => {
       ? req.query.data + "_default"
       : req.query.data;
 
-  const deserializedData = yaml.load(data, { schema: yaml.DEFAULT_SCHEMA });
+  const deserializedData = yaml.load(data, { schema: yaml.JSON_SCHEMA });
   res.json({ data: deserializedData });
 };
