@@ -4,5 +4,5 @@ module.exports.consoleLogCallChain = (req, res) => {
 };
 
 const innerCall = (text) => {
-    console.log(text)
+    console.log(String(text).replace(/[\r\n]/g, ''))
 }
