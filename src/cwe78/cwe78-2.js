@@ -9,7 +9,11 @@ export const commandControllerBranching = (req, res) => {
     action = req.body.action || "";
   }
 
-  exec(action);
+  if (action !== "ls") {
+    return res.status(400).send("Invalid action");
+  }
+
+  exec("ls");
 
   res.send("Command executed");
 };
