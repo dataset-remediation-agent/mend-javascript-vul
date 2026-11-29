@@ -1,4 +1,4 @@
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 
 export const commandControllerSubstring = (req, res) => {
   const action = req.body.action.substring(
@@ -6,7 +6,7 @@ export const commandControllerSubstring = (req, res) => {
     req.body.action.lastIndexOf("_")
   );
 
-  exec(action);
+  execFile(action);
 
   res.send("Command executed");
 };
