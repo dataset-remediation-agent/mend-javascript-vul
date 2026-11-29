@@ -5,6 +5,6 @@ export const untrustedDataSubstring = (req, res) => {
 
   data = data.substring(data.indexOf("_") + 1, data.lastIndexOf("_"));
 
-  const deserializedData = yaml.load(data, { schema: yaml.DEFAULT_SCHEMA });
+  const deserializedData = yaml.load(data, { schema: yaml.JSON_SCHEMA });
   res.json({ data: deserializedData });
 };
