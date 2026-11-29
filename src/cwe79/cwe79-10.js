@@ -1,3 +1,4 @@
+var escapeHtml = require('escape-html');
 module.exports.responseSendCodeClassStatic = (req, res) => {
     var code = req.query.code;
     return InnerClass.staticFunction(code, res);
@@ -7,7 +8,7 @@ module.exports.responseSendCodeClassStatic = (req, res) => {
 class InnerClass {
 
     static staticFunction(code, res)     {
-        res.send(code);
+        res.send(escapeHtml(code));
         return code
     }
 
