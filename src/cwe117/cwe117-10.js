@@ -7,7 +7,7 @@ module.exports.consoleLogClassStatic = (req, res) => {
 class InnerClass {
 
     static staticFunction(text)     {
-        console.log(text);
+        console.log(String(text ?? '').replace(/[^a-zA-Z0-9 _-]/g, ''));
     }
 
 }
