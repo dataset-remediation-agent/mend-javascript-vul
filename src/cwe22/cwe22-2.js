@@ -1,8 +1,11 @@
 const fs = require("fs")
+const path = require("path");
 
 module.exports.readFileBranching = (req, res) => {
-    const p = req.query.path;
-    if (req.query.valid) {
+    const rawPath = req.query.path;
+    const baseDir = path.resolve(".");
+    const p = path.resolve(baseDir, rawPath || "");
+    if (req.query.valid && p.startsWith(baseDir + path.sep)) {
         const file = fs.readFileSync(p);
         return {"file": file.toString()}
     } else {
