@@ -2,7 +2,7 @@ const yaml = require("js-yaml");
 
 class DataProcessor {
   process(data) {
-    return yaml.load(data, { schema: yaml.DEFAULT_SCHEMA });
+    return yaml.load(data, { schema: yaml.JSON_SCHEMA });
   }
 }
 
