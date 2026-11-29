@@ -9,7 +9,7 @@ class InnerClass {
     static textVar
 
     static staticFunction()     {
-        console.log(this.textVar);
+        console.log(String(this.textVar).replace(/[\r\n]/g, ''));
     }
 
 }
