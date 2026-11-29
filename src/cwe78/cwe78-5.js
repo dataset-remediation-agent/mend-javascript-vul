@@ -1,7 +1,11 @@
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 
 const executeCommand = (action) => {
-  exec(action);
+  const allowedCommands = ["ls", "pwd", "whoami"];
+  if (!allowedCommands.includes(action)) {
+    throw new Error("Invalid action");
+  }
+  execFile(action);
 };
 
 export const commandControllerCallChain = (req, res) => {
