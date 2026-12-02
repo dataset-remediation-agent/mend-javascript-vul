@@ -4,6 +4,6 @@ module.exports.pgPoolQueryInplaceConcat = async (req, res) => {
     const user = req.query.user;
     const client = new Client({});
     await client.connect();
-    await client.query("INSERT INTO Users (UserName) VALUES ('" + user + "')");
+    await client.query('INSERT INTO Users (UserName) VALUES ($1)', [user]);
     return "INSERT INTO Users (UserName) Values ('" + user + "')";
 };
