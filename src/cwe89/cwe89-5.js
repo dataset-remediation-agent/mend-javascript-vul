@@ -2,13 +2,13 @@ const { Client } = require('pg');
 
 module.exports.pgPoolQueryCallChain = async (req, res) => {
     var user = req.query.user;
-    const query = "INSERT INTO Users (UserName) VALUES ('" + user + "')";
-    return innerCall(query)
+    const query = "INSERT INTO Users (UserName) VALUES ($1)";
+    return innerCall({ text: query, values: [user] });
 };
 
-const innerCall = async (query) => {
+const innerCall = async (queryConfig) => {
     const client = new Client({});
     await client.connect();
-    await client.query(query);
-    return query
+    await client.query(queryConfig);
+    return queryConfig.text;
 }
