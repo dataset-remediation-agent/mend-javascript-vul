@@ -16,8 +16,8 @@ class InnerClass {
     async classFunction() {
         const client = new Client({});
         await client.connect();
-        const query = "INSERT INTO Users (UserName) VALUES ('" + this.user + "')"
-        await client.query(query);
+        const query = "INSERT INTO Users (UserName) VALUES ($1)";
+        await client.query(query, [this.user]);
         return query
     }
 
