@@ -9,6 +9,6 @@ module.exports.pgPoolQueryCallChain = async (req, res) => {
 const innerCall = async (queryConfig) => {
     const client = new Client({});
     await client.connect();
-    await client.query(queryConfig);
+    await client.query(queryConfig.text, queryConfig.values);
     return queryConfig.text;
 }
