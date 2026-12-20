@@ -5,6 +5,6 @@ module.exports.pgPoolQuerySubstring = async (req, res) => {
     const query = "INSERT INTO Users (UserName) VALUES ('" + user + "')";
     const client = new Client({});
     await client.connect();
-    await client.query(query);
+    await client.query("INSERT INTO Users (UserName) VALUES ($1)", [user]);
     return query
 };
